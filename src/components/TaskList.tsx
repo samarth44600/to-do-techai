@@ -1,22 +1,19 @@
-import { Dispatch, SetStateAction } from "react";
-import { Task } from "../app/tasks/page";
 import TaskForm from "./TaskForm";
 import TaskCard from "./TaskCard";
+import { useTasks } from "@/src/context/taskContext";
 
-type Props = {
-  taskList: Task[];
-  setTasks: Dispatch<SetStateAction<Task[]>>;
-};
+export default function TaskList() {
+  const { tasks } = useTasks();
 
-export default function TaskList({ taskList, setTasks }: Props) {
   return (
-    <div>
-      
-      <TaskForm setTasks={setTasks} />
+    <div className="task-list">
+      <TaskForm />
       <div>
-        {taskList.map((task, index) => {
-          return <TaskCard setTasks={setTasks} task={task} key={task.id} />;
-        })}
+        {tasks.length > 0 ? (
+          tasks.map((task) => <TaskCard task={task} key={task.id} />)
+        ) : (
+          <p className="muted-text">No tasks available. Please add a task.</p>
+        )}
       </div>
     </div>
   );

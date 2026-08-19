@@ -23,8 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <p>TO DO App</p>
+      <body className="main-app">
+        <p className="heading">TO DO App</p>
         {children}
         </body>
     </html>

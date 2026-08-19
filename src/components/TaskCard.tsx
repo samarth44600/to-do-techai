@@ -1,37 +1,23 @@
-import { Dispatch, SetStateAction } from "react";
-import { Task } from "../app/tasks/page";
+import { Task, useTasks } from "@/src/context/taskContext";
 
 type Props = {
   task: Task;
-  setTasks: Dispatch<SetStateAction<Task[]>>;
 };
-export default function TaskCard({ task, setTasks }: Props) {
+
+export default function TaskCard({ task }: Props) {
+  const { toggleTask, deleteTask } = useTasks();
+
   return (
-    <div className="task-card">
+    <div className={"task-card" + (task.isCompleted ? " completed" : "")}>
       <p>{task.title}</p>
-      <input
-        type="checkbox"
-        checked={task.isCompleted}
-        onChange={() => {
-          setTasks((prevTasks) => {
-            return prevTasks.map((t) => {
-              if (t.id === task.id) {
-                return { ...t, isCompleted: !t.isCompleted };
-              }
-              return t;
-            });
-          });
-        }}
-      />
-      <button
-        onClick={() => {
-          setTasks((prevTasks) => {
-            return prevTasks.filter((t) => t.id !== task.id);
-          });
-        }}
-      >
-        Delete
-      </button>
+      <div className="task-actions">
+        <input
+          type="checkbox"
+          checked={task.isCompleted}
+          onChange={() => toggleTask(task.id)}
+        />
+        <button onClick={() => deleteTask(task.id)} className="delete-btn">Delete</button>
+      </div>
     </div>
   );
 }

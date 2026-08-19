@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <div>
+    <div >
       <p>Hello world!</p>
       <a href="/tasks">
         <button>Click me</button>
