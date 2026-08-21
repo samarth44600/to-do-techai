@@ -56,19 +56,21 @@ export function TaskProvider({ children }: { children: ReactNode }) {
   const toggleTask = (id: string) => {
     setTasks((prevTasks) =>
       prevTasks.map((t) =>
-        t.id === id ? { ...t, isCompleted: !t.isCompleted } : t
-      )
+        t.id === id ? { ...t, isCompleted: !t.isCompleted } : t,
+      ),
     );
   };
 
   // Delete a task
-  const deleteTask = (id: string) => {
+  const handleDeleteTask = (id: string) => {
     setTasks((prevTasks) => prevTasks.filter((t) => t.id !== id));
   };
 
   // 4. Whatever we put here is what components will be able to access
   return (
-    <TaskContext.Provider value={{ tasks, addTask, toggleTask, deleteTask }}>
+    <TaskContext.Provider
+      value={{ tasks, addTask, toggleTask, deleteTask: handleDeleteTask }}
+    >
       {children}
     </TaskContext.Provider>
   );
